@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday ARAF 🎉</title>
+<style>
+:root{
+  --paper:#f7f4ec;
+  --ink:#171717;
+  --muted:#68645d;
+  --line:rgba(23,23,23,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+  opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+#intro{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);cursor:pointer;text-align:center;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{padding:28px}
+.kicker{
+  font:11px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;opacity:.45
+}
+.intro-title{
+  margin-top:18px;font-size:clamp(44px,14vw,100px);line-height:.88;
+  font-weight:800;letter-spacing:-.045em;
+}
+.tap{
+  margin-top:28px;font:10px Arial,sans-serif;letter-spacing:.22em;
+  text-transform:uppercase;opacity:.42;animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{50%{opacity:.12;transform:translateY(3px)}}
+
+.progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:#171717;
+}
+.topmark{
+  position:fixed;top:18px;left:18px;z-index:60;
+  font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  mix-blend-mode:multiply;opacity:.55;
+}
+section{
+  min-height:100svh;display:flex;align-items:center;justify-content:center;
+  position:relative;padding:80px 22px;overflow:hidden;
+}
+.wrap{width:min(900px,100%);position:relative;z-index:2}
+.center{text-align:center}
+
+.s1{background:
+  radial-gradient(circle at 20% 20%,rgba(0,0,0,.05),transparent 22%),
+  radial-gradient(circle at 80% 80%,rgba(0,0,0,.04),transparent 25%);
+}
+.hero{
+  font-size:clamp(58px,15vw,145px);line-height:.78;font-weight:900;
+  letter-spacing:-.065em;text-transform:uppercase;
+}
+.hero span{display:block}
+.hero .outline{
+  color:transparent;-webkit-text-stroke:1.5px var(--ink);
+}
+.sub{
+  margin:34px auto 0;max-width:520px;font-size:16px;line-height:1.65;color:var(--muted)
+}
+
+.s2{background:#171717;color:#f7f4ec}
+.s2 .kicker{color:#f7f4ec}
+.bigline{
+  font-size:clamp(36px,9vw,90px);line-height:.95;letter-spacing:-.045em;
+  font-weight:800;
+}
+.bigline em{font-weight:400}
+.typebox{
+  margin:40px auto 0;max-width:620px;border-top:1px solid rgba(247,244,236,.2);
+  border-bottom:1px solid rgba(247,244,236,.2);padding:22px 0;
+  font-size:18px;line-height:1.75;
+}
+.cursor{display:inline-block;width:8px;height:1em;background:#f7f4ec;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.s3{min-height:115svh}
+.marquee{
+  position:absolute;left:-8%;width:116%;top:50%;transform:translateY(-50%) rotate(-7deg);
+  overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 0;white-space:nowrap;
+}
+.marquee div{
+  display:inline-block;font:800 clamp(34px,8vw,82px)/1 Arial,sans-serif;
+  letter-spacing:-.05em;text-transform:uppercase;
+  animation:marq 16s linear infinite;
+}
+.marquee.second{transform:translateY(-50%) rotate(7deg);top:55%;opacity:.12}
+.marquee.second div{animation-direction:reverse}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.cards{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:35px
+}
+.card{
+  min-height:170px;border:1px solid var(--line);padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  background:rgba(255,255,255,.26);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s;
+}
+.card:hover{transform:translateY(-8px) rotate(-1deg);background:#fff}
+.card:nth-child(2n):hover{transform:translateY(-8px) rotate(1deg)}
+.num{font:10px Arial,sans-serif;letter-spacing:.2em;opacity:.4}
+.card p{margin:0;font-size:21px;line-height:1.18;font-weight:700}
+
+.s4{background:#e8e2d7}
+.wishes{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:35px
+}
+.pill{
+  border:1px solid rgba(23,23,23,.22);border-radius:999px;
+  padding:12px 17px;font:14px Arial,sans-serif;
+  animation:bob calc(2.5s + var(--d)*1s) ease-in-out infinite alternate;
+}
+@keyframes bob{to{transform:translateY(-7px) rotate(var(--r))}}
+
+.s5{background:#171717;color:#f7f4ec;min-height:100svh}
+.final{
+  font-size:clamp(54px,13vw,125px);font-weight:900;line-height:.8;
+  letter-spacing:-.065em;text-transform:uppercase;
+}
+.final small{
+  display:block;margin-top:35px;font:11px Arial,sans-serif;letter-spacing:.28em;
+  opacity:.4;text-transform:uppercase
+}
+.scrollhint{
+  position:absolute;bottom:22px;left:0;right:0;text-align:center;
+  font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.35
+}
+
+
+
+.personal{background:#f7f4ec;min-height:100svh}
+.letter{
+  max-width:720px;margin:35px auto 0;padding:clamp(26px,6vw,52px);
+  border:1px solid var(--line);background:rgba(255,255,255,.45);
+  box-shadow:0 18px 60px rgba(23,23,23,.07);
+  transform:rotate(-.35deg);
+}
+.letter-title{
+  font-size:clamp(38px,9vw,70px);font-weight:800;letter-spacing:-.05em;
+  margin-bottom:24px
+}
+.letter p{
+  margin:0 0 20px;font-size:clamp(18px,4.5vw,24px);line-height:1.8;
+  letter-spacing:.005em
+}
+.letter p:last-child{margin-bottom:0}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(45px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:none}
+.pop{opacity:0;transform:scale(.7) rotate(-4deg);transition:opacity .8s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.pop.show{opacity:1;transform:scale(1) rotate(0)}
+@media(max-width:600px){
+  .cards{grid-template-columns:1fr}
+  .card{min-height:135px}
+  section{padding:75px 18px}
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-inner">
+    <div class="kicker">তোমার জন্য ছোট্ট একটা সারপ্রাইজ</div>
+    <div class="intro-title">ARAF</div>
+    <div class="tap">যেকোনো জায়গায় ট্যাপ করো & নিচে স্ক্রল শুরু করো ↓</div>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="topmark">ARAF / জন্মদিন</div>
+
+<section class="s1">
+  <div class="wrap center">
+    <div class="kicker reveal">আজকের প্রধান খবর</div>
+    <h1 class="hero reveal">
+      <span>Happy</span>
+      <span class="outline">Birthday</span>
+      <span>Araf</span>
+    </h1>
+    <p class="sub reveal">কোনো সিরিয়াস টাইপ birthday speech না 😭 শুধু স্ক্রল কর, আর যা আসে দেখে যা। ✦</p>
+  </div>
+</section>
+
+<section class="s2">
+  <div class="wrap center">
+    <div class="kicker reveal">জরুরি সংবাদ</div>
+    <div class="bigline reveal">ARAF-এর<br><em>আরেকটা লেভেল আপ! 😭</em></div>
+    <div class="typebox reveal">
+      Happy birthday, Araf. 🎉<br>
+      May you live long, succeed in life,<br>
+      and somehow survive another year of everyone's nonsense.
+      <span class="cursor"></span>
+    </div>
+  </div>
+</section>
+
+<section class="s3">
+  <div class="marquee"><div>HAPPY BIRTHDAY ARAF ✦ HAPPY BIRTHDAY ARAF ✦ HAPPY BIRTHDAY ARAF ✦ </div></div>
+  <div class="marquee second"><div>ARAF ✦ HAPPY BIRTHDAY ✦ ARAF ✦ HAPPY BIRTHDAY ✦ ARAF ✦ </div></div>
+  <div class="wrap center" style="z-index:3">
+    <div class="kicker reveal">আস্তে আস্তে স্ক্রল কর, সামনে আরও কাহিনি আছে 👀</div>
+    <div class="bigline reveal" style="margin-top:15px">হ্যাঁ ভাই।<br>এখনও কিন্তু<br>তোরই জন্মদিন। 😭</div>
+  </div>
+</section>
+
+<section class="s4">
+  <div class="wrap center">
+    <div class="kicker reveal">বন্ধুর পক্ষ থেকে কিছু সিরিয়াস-সিরিয়াস শুভকামনা 😌</div>
+    <div class="cards">
+      <div class="card pop"><span class="num">০১ / সফলতা</span><p>জীবনে অনেক বড় হোস, নিজের জায়গাটা বানিয়ে নে। 🔥</p></div>
+      <div class="card pop"><span class="num">০২ / আনন্দ</span><p>সবসময় হাসিখুশি থাকিস, আর বেশি প্যারা নিস না। 😂</p></div>
+      <div class="card pop"><span class="num">০৩ / স্মৃতি</span><p>এই বছরটা যেন পরে মনে করে বলিস—ভাই, বছরটা জোস ছিল! 😭🔥</p></div>
+      <div class="card pop"><span class="num">০৪ / গুরুত্বপূর্ণ</span><p>আর হ্যাঁ... মানহাকে যেন বিয়ে করতে পারিস 😭😂</p></div>
+    </div>
+    <div class="wishes reveal">
+      <span class="pill" style="--d:.1;--r:-2deg">জোস থাকিস</span>
+      <span class="pill" style="--d:.4;--r:2deg">হাসিখুশি থাকিস</span>
+      <span class="pill" style="--d:.7;--r:-1deg">অনেক সাকসেস</span>
+      <span class="pill" style="--d:.2;--r:1deg">জোস টাইম</span>
+      <span class="pill" style="--d:.9;--r:-2deg">লম্বা জীবন</span>
+    </div>
+  </div>
+</section>
+
+<section class="personal">
+  <div class="wrap">
+    <div class="kicker reveal">তোর জন্য আলাদা করে</div>
+    <div class="letter reveal">
+      <div class="letter-title">আরাফ,</div>
+      <p>Happy Birthday। জন্মদিনের এক বদনা শুভেচ্ছা🙂🙏🏻</p>
+      <p>তুই আমার বন্ধুই না,ভাই ও। আশা করি আজকের দিনটা তোর খুবই ভালো কাটবে🙂। জীবনে যত ভুল করসস সব থেকে শিক্ষা নিয়ে নতুন করে নিজেকে গুছিয়ে নে, আর মনে রাখিস একটা কামব্যাক এইবার অবশ্যই দরকার। তোর জন্মদিনে দেয়ার মতন কিছু তেমন নাই 🥲 sorry for that....আচ্ছা আজকের দিন টা ইনজয় কর, ট্রিট দিস। ভালো থাক🫂♥️🧸।</p>
+    </div>
+  </div>
+</section>
+
+<section class="s5">
+  <div class="wrap center">
+    <div class="kicker reveal">আচ্ছা, সবশেষে...</div>
+    <div class="final reveal">HAPPY<br>BIRTHDAY<br>ARAF</div>
+    <small class="reveal">এবার যা, দিনটা জমিয়ে ইনজয় কর। আর হ্যাঁ—ট্রিট কিন্তু চাই। 😭✦</small>
+  </div>
+  <div class="scrollhint">শেষ — তবে চাইলে আবার ওপর থেকে শুরু করতে পারো 👆</div>
+</section>
+
+<script>
+const intro=document.getElementById("intro");
+intro.addEventListener("click",()=>{
+  intro.classList.add("hide");
+  setTimeout(()=>document.querySelector(".s1 .reveal")?.classList.add("show"),250);
+},{once:true});
+
+const reveals=document.querySelectorAll(".reveal,.pop");
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add("show");
+  });
+},{threshold:.16,rootMargin:"0px 0px -8% 0px"});
+reveals.forEach(x=>io.observe(x));
+
+const progress=document.getElementById("progress");
+function update(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  progress.style.width=(max>0?(scrollY/max)*100:0)+"%";
+}
+addEventListener("scroll",update,{passive:true});update();
+</script>
+</body>
+</html>
